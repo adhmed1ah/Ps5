@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS5 Web Hub</title>
+<style>
+  body {
+    margin: 0;
+    background: radial-gradient(circle at top, #1b365d, #050a14);
+    color: white;
+    font-family: sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    overflow: hidden;
+  }
+  .header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    opacity: 0.8;
+  }
+  .games-row {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    overflow-x: auto;
+    align-items: center;
+  }
+  .game-card {
+    min-width: 140px;
+    height: 140px;
+    background: #1e293b;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: 3px solid transparent;
+    transition: 0.3s;
+    cursor: pointer;
+    text-align: center;
+    padding: 10px;
+  }
+  .game-card.active {
+    min-width: 170px;
+    height: 170px;
+    border-color: #38bdf8;
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+  }
+  .details {
+    padding: 30px;
+  }
+  .play-btn {
+    background: white;
+    color: black;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <span>الألعاب</span>
+  <span id="clock">12:00</span>
+</div>
+
+<div class="games-row">
+  <div class="game-card active" onclick="selectGame(this, 'سباق السيارات (HTML5)', 'https://famobi.com')">سباق السيارات</div>
+  <div class="game-card" onclick="selectGame(this, 'محاكي PS1 / PSP', '#')">لعبة كلاسيكية</div>
+  <div class="game-card" onclick="selectGame(this, 'مغامرات أكشن', '#')">مغامرات</div>
+</div>
+
+<div class="details">
+  <h1 id="game-title">سباق السيارات (HTML5)</h1>
+  <button class="play-btn" onclick="launchGame()">▶ العب الآن</button>
+</div>
+
+<script>
+  let currentLink = 'https://famobi.com';
+
+  function selectGame(element, title, link) {
+    document.querySelectorAll('.game-card').forEach(c => c.classList.remove('active'));
+    element.classList.add('active');
+    document.getElementById('game-title').innerText = title;
+    currentLink = link;
+  }
+
+  function launchGame() {
+    if(currentLink === '#') {
+      alert('هنا تحط رابط المحاكي أو ملف اللعبة متاعك!');
+    } else {
+      window.location.href = currentLink;
+    }
+  }
+</script>
+
+</body>
+</html>
